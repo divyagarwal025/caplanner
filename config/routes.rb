@@ -26,7 +26,8 @@ Rails.application.routes.draw do
   resources :subjects, only: %i[index]
   resources :milestones, only: %i[index show new create edit update destroy]
 
+  # EURA disabled for now.
   # EURA chatbot coach: post a message, stream back her reply. destroy clears it.
-  resource :coach, only: %i[create destroy], controller: "coach"
+  # resource :coach, only: %i[create destroy], controller: "coach"
 
 end

@@ -10,7 +10,8 @@ class DashboardController < ApplicationController
     @streak       = ProductivityService.current_streak
     @week_rate    = ProductivityService.week_completion_rate
     @ai_enabled   = AiClient.enabled?
-    @coach_chat   = CoachConversation.new(user: current_user)
+    # EURA disabled for now.
+    # @coach_chat   = CoachConversation.new(user: current_user)
 
     # Days remaining to the exam (= last milestone's end date).
     exam_end    = @milestones.last&.end_date

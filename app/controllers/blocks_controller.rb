@@ -19,11 +19,12 @@ class BlocksController < ApplicationController
       @today.set_block_status!(index, status)
       ProgressRollup.new(@today).apply!
 
+      # EURA disabled for now.
       # EURA reacts in the chat: cheer on "done", nudge on "partially_done".
-      if %w[done partially_done].include?(status)
-        activity = @today.blocks[index]&.dig("activity").to_s
-        CoachReactJob.perform_later(current_user.id, status, activity)
-      end
+      # if %w[done partially_done].include?(status)
+      #   activity = @today.blocks[index]&.dig("activity").to_s
+      #   CoachReactJob.perform_later(current_user.id, status, activity)
+      # end
     end
     @subjects = current_user.subjects.ordered
 

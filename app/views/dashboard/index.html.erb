@@ -46,14 +46,14 @@
 <!-- ===== three-column: today's blocks · activity · subjects ===== -->
 <div class="grid">
   <!-- today's study blocks -->
-  <div class="col-4">
+  <div class="col-6">
     <div class="card">
       <%= render "today_blocks", today: @today %>
     </div>
   </div>
 
   <!-- current activity: ring + week strip -->
-  <div class="col-4">
+  <div class="col-6">
     <div class="card">
       <div class="section-title">Current activity</div>
       <%= render "current_activity", today: @today %>
@@ -74,12 +74,14 @@
     </div>
   </div>
 
-  <!-- EURA chatbot coach -->
+  <%# EURA chatbot coach - disabled for now. To restore, uncomment the lines below
+      and set the two columns above back from col-6 to col-4.
   <div class="col-4">
     <div class="card card-flush">
-      <%= render "coach_chat", today: @today %>
+      render "coach_chat", today: @today   (wrap in an ERB output tag)
     </div>
   </div>
+  %>
 </div>
 
 <!-- ===== roadmap + subjects ===== -->
