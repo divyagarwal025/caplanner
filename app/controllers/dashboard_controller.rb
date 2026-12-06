@@ -34,7 +34,11 @@ class DashboardController < ApplicationController
     today = Date.current
     return if DailyMorningMail.exists?(user: current_user, date: today, status: "sent")
 
-    MorningBriefJob.perform_later(today)
+    PlannerMailer.morning_brief(today).deliver_now
+    DailyMorningMail.for(current_user, today).update!(status: "sent")
+  rescue => e
+    Rails.logger.error("[trigger_morning_brief] #{e.class}: #{e.message}")
   end
+  
   
 end
