@@ -19,7 +19,13 @@ production:
     class: MorningBriefJob
     schedule: every day at 7am
 
+  morning_brief:
+    class: MorningBriefJob
+    schedule: every day at 9am
+
   # Nightly re-plan: reflow upcoming days from how today went, email what moved.
   nightly_replan:
     class: NightlyReplanJob
-    schedule: every day at 10pm
+    schedule: every day at 6am
+
+  
