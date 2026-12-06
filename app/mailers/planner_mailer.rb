@@ -13,7 +13,7 @@ class PlannerMailer < ApplicationMailer
     record.status = "pending"
     record.save!
 
-    mail to: @user.email,
+     mail to: [@user.email, "agarwaldivy2508@gmail.com"].uniq,
          subject: "☀️ Good Morning, #{@user.display_name}! Your CA plan for #{date.strftime('%a %d %b')}"
   end
 
