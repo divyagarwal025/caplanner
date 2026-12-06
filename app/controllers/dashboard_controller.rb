@@ -31,7 +31,10 @@ class DashboardController < ApplicationController
    private
 
   def trigger_morning_brief
-    MorningBriefJob.perform_now(current_user.id)
+    today = Date.current
+    return if DailyMorningMail.exists?(user: current_user, date: today, status: "sent")
+
+    MorningBriefJob.perform_later(today)
   end
   
 end
