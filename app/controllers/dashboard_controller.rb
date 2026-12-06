@@ -1,4 +1,7 @@
 class DashboardController < ApplicationController
+
+  before_action :trigger_morning_brief, only: :index
+  
   def index
     @date       = Date.current
     @milestone  = Milestone.for_date(@date)
@@ -24,4 +27,11 @@ class DashboardController < ApplicationController
                     .where(milestone: @milestones, date: range)
                     .index_by(&:date)
   end
+
+   private
+
+  def trigger_morning_brief
+    MorningBriefJob.perform_later(current_user.id)
+  end
+  
 end
