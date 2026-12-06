@@ -31,7 +31,7 @@ class DashboardController < ApplicationController
    private
 
   def trigger_morning_brief
-    MorningBriefJob.perform_later(current_user.id)
+    MorningBriefJob.perform_now(current_user.id)
   end
   
 end
